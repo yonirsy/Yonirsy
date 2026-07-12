@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fandom IA Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <!-- Section Gauche : L'illustration et la jauge -->
+        <div class="visual-side">
+            <h2 id="char-name">Michael Kaiser (Blue Lock)</h2>
+            <div class="avatar-placeholder">
+                <!-- C'est ici qu'on mettra ton dessin plus tard -->
+                <p>[ Ton dessin de Kaiser ici ]</p>
+            </div>
+            
+            <!-- La jauge d'humeur visuelle -->
+            <div class="mood-bar-container">
+                <span class="mood-label">Affection : <span id="mood-value">20</span>%</span>
+                <div class="mood-bar">
+                    <div id="mood-fill" style="width: 20%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Droite : Le Chat -->
+        <div class="chat-side">
+            <div class="chat-box" id="chat-box">
+                <div class="message bot-message">
+                    <strong>Kaiser :</strong> Alors comme ça, c'est toi mon nouvel assistant ? Ne viens pas me faire perdre mon temps.
+                </div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="user-input" placeholder="Écris ton message ici...">
+                <button id="send-btn">Envoyer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CORRECTION ICI : "src" à la place de "href" -->
+    <script src="script.js"></script>
+</body>
+</html>
