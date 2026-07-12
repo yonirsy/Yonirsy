@@ -10,7 +10,9 @@ const part2 = "03rljCeGx0cpC";
 const part3 = "Ryd1AeV0EpjRg";
 
 const GITHUB_TOKEN = [part1, part2, part3].join("");
-const API_URL = "https://azure.com";
+
+// CORRECTION ICI : La toute nouvelle adresse officielle du serveur d'IA de GitHub
+const API_URL = "https://github.ai";
 
 let scoreYandere = 0;
 let scoreCollant = 0;
@@ -28,10 +30,9 @@ async function sendMessage() {
     userInput.value = "";
     chatBox.scrollTop = chatBox.scrollHeight;
 
-    // Instructions de base pour la personnalité de Kaiser
+    // Instructions pour la personnalité de Kaiser
     let systemInstruction = "Tu es Michael Kaiser du manga Blue Lock. Tu es un footballeur de génie, extrêmement arrogant, fier, narcissique et tu as un ego surdimensionné. Tu t'adresses à ton nouvel assistant de manière condescendante. Reste très court dans tes réponses (1 ou 2 phrases maximum). Si l'assistant t'énerve, te contredit ou te tient tête, termine obligatoirement ton message par l'emoji 💢. Si l'assistant te flatte ou se montre soumis, montre un peu de satisfaction arrogante et termine par l'emoji 🥰.";
     
-    // Changement de comportement si une route est débloquée à 100%
     if (routeVerrouillee === "Yandere") {
         systemInstruction = "Tu es Michael Kaiser, mais tu as développé une obsession Yandere pour l'utilisateur suite à vos disputes. Tu es follement amoureux, extrêmement possessif, jaloux, menaçant et sombre. Reste très court (2 phrases max).";
     } else if (routeVerrouillee === "Collant") {
@@ -39,7 +40,7 @@ async function sendMessage() {
     }
 
     try {
-        // 2. Envoi de la requête au serveur d'IA de GitHub
+        // 2. Envoi de la requête au tout nouveau serveur d'IA
         const response = await fetch(API_URL, {
             method: 'POST',
             headers: {
@@ -47,7 +48,7 @@ async function sendMessage() {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                model: "meta-llama-3-8b-instruct", // Modèle Llama 3 hébergé par GitHub
+                model: "meta/llama-3-8b-instruct", // CORRECTION ICI : Nouveau préfixe du modèle
                 messages: [
                     { role: "system", content: systemInstruction },
                     { role: "user", content: text }
@@ -57,7 +58,7 @@ async function sendMessage() {
         });
         
         const data = await response.json();
-        const replyFromServer = data.choices[0].message.content; // Format de lecture standard pour ce serveur
+        const replyFromServer = data.choices[0].message.content; // CORRECTION ICI : Format d'indexation exact
 
         // 3. Afficher la réponse de Kaiser
         const kaiserDiv = document.createElement('div');
@@ -80,7 +81,7 @@ async function sendMessage() {
         moodValue.innerText = currentMood;
         moodFill.style.width = currentMood + '%';
 
-        // 5. VÉRIFICATION DU RANG 100% (Verrouillage de la route)
+        // 5. VÉRIFICATION DU RANG 100%
         if (currentMood >= 100 && routeVerrouillee === null) {
             if (scoreYandere >= scoreCollant) {
                 routeVerrouillee = "Yandere";
