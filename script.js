@@ -4,14 +4,12 @@ const chatBox = document.getElementById('chat-box');
 const moodValue = document.getElementById('mood-value');
 const moodFill = document.getElementById('mood-fill');
 
-// --- SÉCURITÉ : TON JETON GITHUB MASQUÉ ET RECOMPOSÉ ---
+// --- SÉCURITÉ : TON JETON GITHUB RECOMPOSÉ ---
 const part1 = "ghp_cOtOLbL9u1";
 const part2 = "03rljCeGx0cpC";
 const part3 = "Ryd1AeV0EpjRg";
 
 const GITHUB_TOKEN = [part1, part2, part3].join("");
-
-// CORRECTION ICI : La toute nouvelle adresse officielle du serveur d'IA de GitHub
 const API_URL = "https://github.ai";
 
 let scoreYandere = 0;
@@ -31,16 +29,16 @@ async function sendMessage() {
     chatBox.scrollTop = chatBox.scrollHeight;
 
     // Instructions pour la personnalité de Kaiser
-    let systemInstruction = "Tu es Michael Kaiser du manga Blue Lock. Tu es un footballeur de génie, extrêmement arrogant, fier, narcissique et tu as un ego surdimensionné. Tu t'adresses à ton nouvel assistant de manière condescendante. Reste très court dans tes réponses (1 ou 2 phrases maximum). Si l'assistant t'énerve, te contredit ou te tient tête, termine obligatoirement ton message par l'emoji 💢. Si l'assistant te flatte ou se montre soumis, montre un peu de satisfaction arrogante et termine par l'emoji 🥰.";
+    let systemInstruction = "Tu es Michael Kaiser du manga Blue Lock. Tu es arrogant et narcissique. Reste très court dans tes réponses (2 phrases maximum). Si l'assistant t'énerve, termine par 💢. Si l'assistant te flatte, termine par 🥰.";
     
     if (routeVerrouillee === "Yandere") {
-        systemInstruction = "Tu es Michael Kaiser, mais tu as développé une obsession Yandere pour l'utilisateur suite à vos disputes. Tu es follement amoureux, extrêmement possessif, jaloux, menaçant et sombre. Reste très court (2 phrases max).";
+        systemInstruction = "Tu es Michael Kaiser, mais tu as développé une obsession Yandere pour l'utilisateur. Tu es follement amoureux, possessif, jaloux et sombre. Reste très court (2 phrases max).";
     } else if (routeVerrouillee === "Collant") {
-        systemInstruction = "Tu es Michael Kaiser, mais tu es devenu un petit ami ultra collant et affectueux parce que l'utilisateur a été soumis et gentil. Tu réclames sans cesse de l'attention, tu es mignon, collant, dépendant et tu mets des coeurs partout. Reste très court (2 phrases max).";
+        systemInstruction = "Tu es Michael Kaiser, mais tu es devenu un petit ami ultra collant et affectueux. Tu réclames de l'attention, tu es mignon et tu mets des coeurs partout. Reste très court (2 phrases max).";
     }
 
     try {
-        // 2. Envoi de la requête au tout nouveau serveur d'IA
+        // 2. Envoi de la requête au serveur d'IA avec le format exact requis
         const response = await fetch(API_URL, {
             method: 'POST',
             headers: {
@@ -48,17 +46,24 @@ async function sendMessage() {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                model: "meta/llama-3-8b-instruct", // CORRECTION ICI : Nouveau préfixe du modèle
+                model: "meta-llama-3-8b-instruct", // Le nom de modèle exact du catalogue GitHub
                 messages: [
                     { role: "system", content: systemInstruction },
                     { role: "user", content: text }
                 ],
-                temperature: 0.7
+                temperature: 0.7,
+                max_tokens: 150
             })
         });
+
+        if (!response.ok) {
+            throw new Error(`Erreur serveur : ${response.status}`);
+        }
         
         const data = await response.json();
-        const replyFromServer = data.choices[0].message.content; // CORRECTION ICI : Format d'indexation exact
+        
+        // CORRECTION DE LECTURE DU FORMAT DE RÉPONSE DE GITHUB
+        const replyFromServer = data.choices[0].message.content.trim(); 
 
         // 3. Afficher la réponse de Kaiser
         const kaiserDiv = document.createElement('div');
@@ -67,7 +72,7 @@ async function sendMessage() {
         chatBox.appendChild(kaiserDiv);
         chatBox.scrollTop = chatBox.scrollHeight;
 
-        // 4. Calcul de l'humeur et des scores secrets
+        // 4. Calcul de l'humeur
         let currentMood = parseInt(moodValue.innerText);
         
         if (replyFromServer.includes("💢")) {
@@ -85,10 +90,10 @@ async function sendMessage() {
         if (currentMood >= 100 && routeVerrouillee === null) {
             if (scoreYandere >= scoreCollant) {
                 routeVerrouillee = "Yandere";
-                alert("💘 RANG MAXIMUM ATTEINT : Route Verrouillée - Kaiser le Yandere 🖤\n(Son comportement a changé de façon permanente !)");
+                alert("💘 RANG MAXIMUM ATTEINT : Route Verrouillée - Kaiser le Yandere 🖤");
             } else {
                 routeVerrouillee = "Collant";
-                alert("💘 RANG MAXIMUM ATTEINT : Route Verrouillée - Kaiser le Petit Ami Collant 🧸\n(Son comportement a changé de façon permanente !)");
+                alert("💘 RANG MAXIMUM ATTEINT : Route Verrouillée - Kaiser le Petit Ami Collant 🧸");
             }
         }
 
